@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuiz Hanyu Pinyin 20 Soalan - Final</title>
+<style>
+:root{--p:#7b4dd8;--pink:#ff8ac7;--blue:#72d6ff;--cream:#fff7df;--text:#2b2140}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#fff0fb,#eef9ff,#fff8df);color:var(--text)}
+.container{max-width:900px;margin:auto;padding:18px}
+.hero{background:linear-gradient(135deg,var(--p),#b66dff);color:white;border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(80,50,150,.25);margin:12px 0}
+.hero h1{margin:0;font-size:30px}.hero p{margin:8px 0 0}
+.panda{font-size:42px;float:right}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.info input{padding:11px;border:2px solid #e8dcff;border-radius:14px;font-size:15px}
+.progress-wrap{background:white;border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:5}
+.progress{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin-top:6px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--p))}
+.card{background:white;padding:16px;margin:14px 0;border-radius:18px;box-shadow:0 3px 14px rgba(0,0,0,.08);border:2px solid #f1e9ff}
+.card b{font-size:17px}.option{display:block;margin:8px 0;padding:10px;border-radius:12px;background:#faf7ff;border:1px solid #eee;cursor:pointer}
+.option:hover{background:#f0e9ff}
+button{padding:13px 20px;font-size:16px;background:linear-gradient(135deg,var(--p),var(--pink));color:white;border:none;border-radius:14px;cursor:pointer;font-weight:bold;margin:8px 8px 8px 0}
+#result{display:none;background:white;border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 5px 20px rgba(0,0,0,.1);border:3px solid #e9dfff}
+.score{font-size:30px;font-weight:bold;color:#0a8f61}.correct{background:#e8fff1!important;border-color:#38c172!important}.wrong{background:#fff0f0!important;border-color:#ff6b6b!important}
+.note{font-size:13px;color:#665}.footer{text-align:center;color:#777;font-size:13px;margin:26px 0}
+@media print{.progress-wrap,button{display:none}body{background:white}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="hero"><span class="panda">🐼</span><h1>Kuiz Online Hanyu Pinyin 汉语拼音 (hànyǔ pīnyīn)</h1><p>20 soalan objektif • Semua karakter Cina disertakan pinyin • Markah automatik</p></div>
+<div class="info"><input id="nama" placeholder="Nama murid"><input id="kelas" placeholder="Kelas"></div>
+<div class="progress-wrap"><b>Progress:</b> <span id="answered">0</span>/20 dijawab<div class="progress"><div class="bar" id="bar"></div></div></div>
+<form id="quiz">
+<div class="card" data-correct="0"><b>1. Fonem awal <b>声母 (shēngmǔ)</b> bermaksud?</b><br>
+<label class="option"><input type="radio" name="q1" value="0"> Bunyi mula</label>
+<label class="option"><input type="radio" name="q1" value="1"> Bunyi akhir</label>
+<label class="option"><input type="radio" name="q1" value="2"> Nada</label>
+<label class="option"><input type="radio" name="q1" value="3"> Karakter Cina</label>
+</div>
+<div class="card" data-correct="1"><b>2. Fonem akhir <b>韵母 (yùnmǔ)</b> bermaksud?</b><br>
+<label class="option"><input type="radio" name="q2" value="0"> Bunyi mula</label>
+<label class="option"><input type="radio" name="q2" value="1"> Bunyi akhir</label>
+<label class="option"><input type="radio" name="q2" value="2"> Nada</label>
+<label class="option"><input type="radio" name="q2" value="3"> Tulisan</label>
+</div>
+<div class="card" data-correct="1"><b>3. Nada <b>声调 (shēngdiào)</b> dalam Mandarin digunakan untuk apa?</b><br>
+<label class="option"><input type="radio" name="q3" value="0"> Menukar warna tulisan</label>
+<label class="option"><input type="radio" name="q3" value="1"> Membantu sebutan dan maksud perkataan</label>
+<label class="option"><input type="radio" name="q3" value="2"> Mengira nombor</label>
+<label class="option"><input type="radio" name="q3" value="3"> Menulis Jawi</label>
+</div>
+<div class="card" data-correct="1"><b>4. Karakter Cina <b>汉字 (hànzì)</b> dikenali sebagai?</b><br>
+<label class="option"><input type="radio" name="q4" value="0"> Huruf Roman</label>
+<label class="option"><input type="radio" name="q4" value="1"> Tulisan / aksara Cina</label>
+<label class="option"><input type="radio" name="q4" value="2"> Nada natural</label>
+<label class="option"><input type="radio" name="q4" value="3"> Fonem akhir</label>
+</div>
+<div class="card" data-correct="0"><b>5. Hanyu Pinyin <b>汉语拼音 (hànyǔ pīnyīn)</b> menggunakan huruf:</b><br>
+<label class="option"><input type="radio" name="q5" value="0"> Roman</label>
+<label class="option"><input type="radio" name="q5" value="1"> Jawi</label>
+<label class="option"><input type="radio" name="q5" value="2"> Tamil</label>
+<label class="option"><input type="radio" name="q5" value="3"> Arab</label>
+</div>
+<div class="card" data-correct="0"><b>6. Fonem awal bagi <b>好 (hǎo)</b> ialah:</b><br>
+<label class="option"><input type="radio" name="q6" value="0"> h</label>
+<label class="option"><input type="radio" name="q6" value="1"> ao</label>
+<label class="option"><input type="radio" name="q6" value="2"> ǎ</label>
+<label class="option"><input type="radio" name="q6" value="3"> o</label>
+</div>
+<div class="card" data-correct="1"><b>7. Fonem akhir bagi <b>好 (hǎo)</b> ialah:</b><br>
+<label class="option"><input type="radio" name="q7" value="0"> h</label>
+<label class="option"><input type="radio" name="q7" value="1"> ao</label>
+<label class="option"><input type="radio" name="q7" value="2"> ǎ</label>
+<label class="option"><input type="radio" name="q7" value="3"> ha</label>
+</div>
+<div class="card" data-correct="2"><b>8. Nada bagi <b>好 (hǎo)</b> ialah:</b><br>
+<label class="option"><input type="radio" name="q8" value="0"> Nada pertama</label>
+<label class="option"><input type="radio" name="q8" value="1"> Nada kedua</label>
+<label class="option"><input type="radio" name="q8" value="2"> Nada ketiga</label>
+<label class="option"><input type="radio" name="q8" value="3"> Nada natural</label>
+</div>
+<div class="card" data-correct="0"><b>9. Fonem awal bagi <b>妈 (mā)</b> ialah:</b><br>
+<label class="option"><input type="radio" name="q9" value="0"> m</label>
+<label class="option"><input type="radio" name="q9" value="1"> a</label>
+<label class="option"><input type="radio" name="q9" value="2"> ā</label>
+<label class="option"><input type="radio" name="q9" value="3"> ma</label>
+</div>
+<div class="card" data-correct="2"><b>10. Yang manakah fonem awal <b>声母 (shēngmǔ)</b>?</b><br>
+<label class="option"><input type="radio" name="q10" value="0"> ao</label>
+<label class="option"><input type="radio" name="q10" value="1"> ing</label>
+<label class="option"><input type="radio" name="q10" value="2"> zh</label>
+<label class="option"><input type="radio" name="q10" value="3"> ang</label>
+</div>
+<div class="card" data-correct="3"><b>11. Yang manakah fonem akhir <b>韵母 (yùnmǔ)</b>?</b><br>
+<label class="option"><input type="radio" name="q11" value="0"> sh</label>
+<label class="option"><input type="radio" name="q11" value="1"> q</label>
+<label class="option"><input type="radio" name="q11" value="2"> m</label>
+<label class="option"><input type="radio" name="q11" value="3"> ou</label>
+</div>
+<div class="card" data-correct="1"><b>12. Fonem akhir bagi <b>学 (xué)</b> ialah:</b><br>
+<label class="option"><input type="radio" name="q12" value="0"> x</label>
+<label class="option"><input type="radio" name="q12" value="1"> üe</label>
+<label class="option"><input type="radio" name="q12" value="2"> é</label>
+<label class="option"><input type="radio" name="q12" value="3"> xu</label>
+</div>
+<div class="card" data-correct="1"><b>13. Fonem akhir <b>ai</b> termasuk dalam jenis:</b><br>
+<label class="option"><input type="radio" name="q13" value="0"> Fonem akhir jati</label>
+<label class="option"><input type="radio" name="q13" value="1"> Fonem akhir majmuk</label>
+<label class="option"><input type="radio" name="q13" value="2"> Fonem akhir nasal</label>
+<label class="option"><input type="radio" name="q13" value="3"> Fonem awal</label>
+</div>
+<div class="card" data-correct="2"><b>14. Fonem akhir <b>ang</b> termasuk dalam jenis:</b><br>
+<label class="option"><input type="radio" name="q14" value="0"> Fonem akhir jati</label>
+<label class="option"><input type="radio" name="q14" value="1"> Fonem akhir majmuk</label>
+<label class="option"><input type="radio" name="q14" value="2"> Fonem akhir nasal</label>
+<label class="option"><input type="radio" name="q14" value="3"> Nada</label>
+</div>
+<div class="card" data-correct="1"><b>15. Nada natural <b>轻声 (qīngshēng)</b> disebut secara:</b><br>
+<label class="option"><input type="radio" name="q15" value="0"> Kuat dan panjang</label>
+<label class="option"><input type="radio" name="q15" value="1"> Pendek dan lembut</label>
+<label class="option"><input type="radio" name="q15" value="2"> Sangat tinggi</label>
+<label class="option"><input type="radio" name="q15" value="3"> Turun tegas</label>
+</div>
+<div class="card" data-correct="1"><b>16. Dalam <b>妈妈 (mā ma)</b>, suku kata nada natural ialah:</b><br>
+<label class="option"><input type="radio" name="q16" value="0"> mā</label>
+<label class="option"><input type="radio" name="q16" value="1"> ma</label>
+<label class="option"><input type="radio" name="q16" value="2"> kedua-duanya</label>
+<label class="option"><input type="radio" name="q16" value="3"> tiada</label>
+</div>
+<div class="card" data-correct="0"><b>17. Fonem akhir <b>a, o, e, i, u, ü</b> termasuk dalam jenis:</b><br>
+<label class="option"><input type="radio" name="q17" value="0"> Fonem akhir jati</label>
+<label class="option"><input type="radio" name="q17" value="1"> Fonem akhir majmuk</label>
+<label class="option"><input type="radio" name="q17" value="2"> Fonem akhir nasal</label>
+<label class="option"><input type="radio" name="q17" value="3"> Fonem awal</label>
+</div>
+<div class="card" data-correct="2"><b>18. Fonem akhir <b>an, en, in, un, ün</b> termasuk dalam jenis:</b><br>
+<label class="option"><input type="radio" name="q18" value="0"> Fonem akhir jati</label>
+<label class="option"><input type="radio" name="q18" value="1"> Fonem akhir majmuk</label>
+<label class="option"><input type="radio" name="q18" value="2"> Fonem akhir nasal</label>
+<label class="option"><input type="radio" name="q18" value="3"> Nada natural</label>
+</div>
+<div class="card" data-correct="0"><b>19. Formula Hanyu Pinyin <b>汉语拼音 (hànyǔ pīnyīn)</b> yang betul ialah:</b><br>
+<label class="option"><input type="radio" name="q19" value="0"> 声母 (shēngmǔ) + 韵母 (yùnmǔ) + 声调 (shēngdiào)</label>
+<label class="option"><input type="radio" name="q19" value="1"> 汉字 (hànzì) + 汉字 (hànzì)</label>
+<label class="option"><input type="radio" name="q19" value="2"> 声调 (shēngdiào) + 声调 (shēngdiào)</label>
+<label class="option"><input type="radio" name="q19" value="3"> 韵母 (yùnmǔ) sahaja</label>
+</div>
+<div class="card" data-correct="2"><b>20. Dalam <b>h + ao + ˇ = 好 (hǎo)</b>, tanda <b>ˇ</b> mewakili:</b><br>
+<label class="option"><input type="radio" name="q20" value="0"> Fonem awal</label>
+<label class="option"><input type="radio" name="q20" value="1"> Fonem akhir</label>
+<label class="option"><input type="radio" name="q20" value="2"> Nada</label>
+<label class="option"><input type="radio" name="q20" value="3"> Karakter</label>
+</div>
+
+<button type="button" onclick="markQuiz()">Semak Markah</button>
+<button type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+<button type="reset" onclick="resetQuiz()">Reset</button>
+</form>
+<div id="result"></div>
+<div class="footer">Latihan asas Hanyu Pinyin 汉语拼音 (hànyǔ pīnyīn)</div>
+</div>
+<script>
+const total=20;
+document.querySelectorAll('input[type="radio"]').forEach(r=>r.addEventListener('change',updateProgress));
+function updateProgress(){let answered=0;for(let i=1;i<=total;i++){if(document.querySelector('input[name="q'+i+'"]:checked')) answered++;}document.getElementById('answered').textContent=answered;document.getElementById('bar').style.width=(answered/total*100)+'%';}
+function markQuiz(){let score=0;for(let i=1;i<=total;i++){const card=document.querySelectorAll('.card')[i-1];const correct=Number(card.dataset.correct);const ans=document.querySelector('input[name="q'+i+'"]:checked');card.querySelectorAll('.option').forEach((lab,idx)=>{lab.classList.remove('correct','wrong');if(idx===correct) lab.classList.add('correct');});if(ans){const selected=Number(ans.value);if(selected===correct) score++;else ans.closest('.option').classList.add('wrong');}}
+const percent=Math.round(score/total*100);let grade='Perlu Latihan 💪';if(percent>=90) grade='A - Cemerlang 🌟';else if(percent>=75) grade='B - Bagus 👍';else if(percent>=60) grade='C - Memuaskan 🙂';else if(percent>=40) grade='D - Cuba Lagi 💪';
+const nama=document.getElementById('nama').value||'-';const kelas=document.getElementById('kelas').value||'-';const result=document.getElementById('result');result.style.display='block';result.innerHTML=`<h2>🏆 Keputusan Kuiz</h2><p><b>Nama:</b> ${nama} &nbsp; <b>Kelas:</b> ${kelas}</p><div class="score">${score}/${total} (${percent}%)</div><p><b>Gred:</b> ${grade}</p><p class="note">Jawapan betul ditandakan hijau. Jawapan salah ditandakan merah.</p>`;result.scrollIntoView({behavior:'smooth'});}
+function resetQuiz(){document.querySelectorAll('.option').forEach(l=>l.classList.remove('correct','wrong'));document.getElementById('result').style.display='none';setTimeout(updateProgress,50);}
+</script>
+</body>
+</html>
